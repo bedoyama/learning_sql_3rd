@@ -1,0 +1,344 @@
+mysql> SHOW tables;
++----------------------------+
+| Tables_in_sakila           |
++----------------------------+
+| actor                      |
+| actor_info                 |
+| address                    |
+| category                   |
+| city                       |
+| country                    |
+| cust_vw                    |
+| cust_vwx                   |
+| customer                   |
+| customer_list              |
+| film                       |
+| film_actor                 |
+| film_category              |
+| film_list                  |
+| film_text                  |
+| inventory                  |
+| language                   |
+| nicer_but_slower_film_list |
+| payment                    |
+| rental                     |
+| sales_by_film_category     |
+| sales_by_store             |
+| staff                      |
+| staff_list                 |
+| store                      |
++----------------------------+
+25 rows in set (0.004 sec)
+
+mysql> DESCRIBE actor;
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| Field       | Type              | Null | Key | Default           | Extra                                         |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| actor_id    | smallint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| first_name  | varchar(45)       | NO   |     | NULL              |                                               |
+| last_name   | varchar(45)       | NO   | MUL | NULL              |                                               |
+| last_update | timestamp         | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+4 rows in set (0.006 sec)
+
+mysql> SELECT actor_id, first_name, last_name
+    -> FROM actor
+    -> ORDER BY last_name, first_name;
++----------+-------------+--------------+
+| actor_id | first_name  | last_name    |
++----------+-------------+--------------+
+|       58 | CHRISTIAN   | AKROYD       |
+|      182 | DEBBIE      | AKROYD       |
+|       92 | KIRSTEN     | AKROYD       |
+|      118 | CUBA        | ALLEN        |
+|      145 | KIM         | ALLEN        |
+|      194 | MERYL       | ALLEN        |
+|       76 | ANGELINA    | ASTAIRE      |
+|      112 | RUSSELL     | BACALL       |
+|      190 | AUDREY      | BAILEY       |
+|       67 | JESSICA     | BAILEY       |
+|      115 | HARRISON    | BALE         |
+|      187 | RENEE       | BALL         |
+|       47 | JULIA       | BARRYMORE    |
+|      158 | VIVIEN      | BASINGER     |
+|      174 | MICHAEL     | BENING       |
+|      124 | SCARLETT    | BENING       |
+|       14 | VIVIEN      | BERGEN       |
+|      121 | LIZA        | BERGMAN      |
+|       91 | CHRISTOPHER | BERRY        |
+|       60 | HENRY       | BERRY        |
+|       12 | KARL        | BERRY        |
+|      189 | CUBA        | BIRCH        |
+|       25 | KEVIN       | BLOOM        |
+|      185 | MICHAEL     | BOLGER       |
+|       37 | VAL         | BOLGER       |
+|       98 | CHRIS       | BRIDGES      |
+|       39 | GOLDIE      | BRODY        |
+|      159 | LAURA       | BRODY        |
+|      167 | LAURENCE    | BULLOCK      |
+|       40 | JOHNNY      | CAGE         |
+|       11 | ZERO        | CAGE         |
+|      181 | MATTHEW     | CARREY       |
+|       86 | GREG        | CHAPLIN      |
+|        3 | ED          | CHASE        |
+|      176 | JON         | CHASE        |
+|      183 | RUSSELL     | CLOSE        |
+|       16 | FRED        | COSTNER      |
+|      129 | DARYL       | CRAWFORD     |
+|       26 | RIP         | CRAWFORD     |
+|       49 | ANNE        | CRONYN       |
+|      104 | PENELOPE    | CRONYN       |
+|      105 | SIDNEY      | CROWE        |
+|       57 | JUDE        | CRUISE       |
+|       80 | RALPH       | CRUZ         |
+|       81 | SCARLETT    | DAMON        |
+|        4 | JENNIFER    | DAVIS        |
+|      110 | SUSAN       | DAVIS        |
+|      101 | SUSAN       | DAVIS        |
+|       48 | FRANCES     | DAY-LEWIS    |
+|       35 | JUDY        | DEAN         |
+|      143 | RIVER       | DEAN         |
+|      148 | EMILY       | DEE          |
+|      138 | LUCILLE     | DEE          |
+|      107 | GINA        | DEGENERES    |
+|       41 | JODIE       | DEGENERES    |
+|      166 | NICK        | DEGENERES    |
+|       89 | CHARLIZE    | DENCH        |
+|      123 | JULIANNE    | DENCH        |
+|      160 | CHRIS       | DEPP         |
+|      100 | SPENCER     | DEPP         |
+|      109 | SYLVESTER   | DERN         |
+|      173 | ALAN        | DREYFUSS     |
+|       36 | BURT        | DUKAKIS      |
+|      188 | ROCK        | DUKAKIS      |
+|      106 | GROUCHO     | DUNST        |
+|       19 | BOB         | FAWCETT      |
+|      199 | JULIA       | FAWCETT      |
+|       10 | CHRISTIAN   | GABLE        |
+|      165 | AL          | GARLAND      |
+|      184 | HUMPHREY    | GARLAND      |
+|      127 | KEVIN       | GARLAND      |
+|      154 | MERYL       | GIBSON       |
+|       46 | PARKER      | GOLDBERG     |
+|      139 | EWAN        | GOODING      |
+|      191 | GREGORY     | GOODING      |
+|       71 | ADAM        | GRANT        |
+|      179 | ED          | GUINESS      |
+|        1 | PENELOPE    | GUINESS      |
+|       90 | SEAN        | GUINESS      |
+|       32 | TIM         | HACKMAN      |
+|      175 | WILLIAM     | HACKMAN      |
+|      152 | BEN         | HARRIS       |
+|      141 | CATE        | HARRIS       |
+|       56 | DAN         | HARRIS       |
+|       97 | MEG         | HAWKE        |
+|      151 | GEOFFREY    | HESTON       |
+|      169 | KENNETH     | HOFFMAN      |
+|       79 | MAE         | HOFFMAN      |
+|       28 | WOODY       | HOFFMAN      |
+|      161 | HARVEY      | HOPE         |
+|      134 | GENE        | HOPKINS      |
+|      113 | MORGAN      | HOPKINS      |
+|       50 | NATALIE     | HOPKINS      |
+|      132 | ADAM        | HOPPER       |
+|      170 | MENA        | HOPPER       |
+|       65 | ANGELA      | HUDSON       |
+|       52 | CARMEN      | HUNT         |
+|      140 | WHOOPI      | HURT         |
+|      131 | JANE        | JACKMAN      |
+|      119 | WARREN      | JACKMAN      |
+|      146 | ALBERT      | JOHANSSON    |
+|        8 | MATTHEW     | JOHANSSON    |
+|       64 | RAY         | JOHANSSON    |
+|       82 | WOODY       | JOLIE        |
+|       43 | KIRK        | JOVOVICH     |
+|      130 | GRETA       | KEITEL       |
+|      198 | MARY        | KEITEL       |
+|       74 | MILLA       | KEITEL       |
+|       55 | FAY         | KILMER       |
+|      153 | MINNIE      | KILMER       |
+|      162 | OPRAH       | KILMER       |
+|       45 | REESE       | KILMER       |
+|       23 | SANDRA      | KILMER       |
+|      103 | MATTHEW     | LEIGH        |
+|        5 | JOHNNY      | LOLLOBRIGIDA |
+|      157 | GRETA       | MALDEN       |
+|      136 | ED          | MANSFIELD    |
+|       22 | ELVIS       | MARX         |
+|       77 | CARY        | MCCONAUGHEY  |
+|       70 | MICHELLE    | MCCONAUGHEY  |
+|      114 | MORGAN      | MCDORMAND    |
+|      177 | GENE        | MCKELLEN     |
+|       38 | TOM         | MCKELLEN     |
+|      128 | CATE        | MCQUEEN      |
+|       27 | JULIA       | MCQUEEN      |
+|       42 | TOM         | MIRANDA      |
+|      178 | LISA        | MONROE       |
+|      120 | PENELOPE    | MONROE       |
+|        7 | GRACE       | MOSTEL       |
+|       99 | JIM         | MOSTEL       |
+|       61 | CHRISTIAN   | NEESON       |
+|       62 | JAYNE       | NEESON       |
+|        6 | BETTE       | NICHOLSON    |
+|      125 | ALBERT      | NOLTE        |
+|      150 | JAYNE       | NOLTE        |
+|      122 | SALMA       | NOLTE        |
+|      108 | WARREN      | NOLTE        |
+|       34 | AUDREY      | OLIVIER      |
+|       15 | CUBA        | OLIVIER      |
+|       69 | KENNETH     | PALTROW      |
+|       21 | KIRSTEN     | PALTROW      |
+|       33 | MILLA       | PECK         |
+|       30 | SANDRA      | PECK         |
+|       87 | SPENCER     | PECK         |
+|       73 | GARY        | PENN         |
+|      133 | RICHARD     | PENN         |
+|       88 | KENNETH     | PESCI        |
+|      171 | OLYMPIA     | PFEIFFER     |
+|       51 | GARY        | PHOENIX      |
+|       54 | PENELOPE    | PINKETT      |
+|       84 | JAMES       | PITT         |
+|       75 | BURT        | POSEY        |
+|       93 | ELLEN       | PRESLEY      |
+|      135 | RITA        | REYNOLDS     |
+|      142 | JADA        | RYDER        |
+|      195 | JAYNE       | SILVERSTONE  |
+|      180 | JEFF        | SILVERSTONE  |
+|       78 | GROUCHO     | SINATRA      |
+|       31 | SISSY       | SOBIESKI     |
+|       44 | NICK        | STALLONE     |
+|       24 | CAMERON     | STREEP       |
+|      116 | DAN         | STREEP       |
+|      192 | JOHN        | SUVARI       |
+|        9 | JOE         | SWANK        |
+|      155 | IAN         | TANDY        |
+|       66 | MARY        | TANDY        |
+|       59 | DUSTIN      | TAUTOU       |
+|      193 | BURT        | TEMPLE       |
+|       53 | MENA        | TEMPLE       |
+|      149 | RUSSELL     | TEMPLE       |
+|      200 | THORA       | TEMPLE       |
+|      126 | FRANCES     | TOMEI        |
+|       18 | DAN         | TORN         |
+|       94 | KENNETH     | TORN         |
+|      102 | WALTER      | TORN         |
+|       20 | LUCILLE     | TRACY        |
+|      117 | RENEE       | TRACY        |
+|       17 | HELEN       | VOIGHT       |
+|       95 | DARYL       | WAHLBERG     |
+|        2 | NICK        | WAHLBERG     |
+|      196 | BELA        | WALKEN       |
+|       29 | ALEC        | WAYNE        |
+|      163 | CHRISTOPHER | WEST         |
+|      197 | REESE       | WEST         |
+|      172 | GROUCHO     | WILLIAMS     |
+|      137 | MORGAN      | WILLIAMS     |
+|       72 | SEAN        | WILLIAMS     |
+|       83 | BEN         | WILLIS       |
+|       96 | GENE        | WILLIS       |
+|      164 | HUMPHREY    | WILLIS       |
+|      168 | WILL        | WILSON       |
+|      147 | FAY         | WINSLET      |
+|       68 | RIP         | WINSLET      |
+|      144 | ANGELA      | WITHERSPOON  |
+|      156 | FAY         | WOOD         |
+|       13 | UMA         | WOOD         |
+|       63 | CAMERON     | WRAY         |
+|      111 | CAMERON     | ZELLWEGER    |
+|      186 | JULIA       | ZELLWEGER    |
+|       85 | MINNIE      | ZELLWEGER    |
++----------+-------------+--------------+
+200 rows in set (0.002 sec)
+
+mysql> SELECT actor_id, first_name, last_name FROM actor WHERE last_name = 'WILLIAMS' or last_name = 'DAVIS';
++----------+------------+-----------+
+| actor_id | first_name | last_name |
++----------+------------+-----------+
+|        4 | JENNIFER   | DAVIS     |
+|      101 | SUSAN      | DAVIS     |
+|      110 | SUSAN      | DAVIS     |
+|       72 | SEAN       | WILLIAMS  |
+|      137 | MORGAN     | WILLIAMS  |
+|      172 | GROUCHO    | WILLIAMS  |
++----------+------------+-----------+
+6 rows in set (0.003 sec)
+
+mysql> describe rental;
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| Field        | Type               | Null | Key | Default           | Extra                                         |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| rental_id    | int                | NO   | PRI | NULL              | auto_increment                                |
+| rental_date  | datetime           | NO   | MUL | NULL              |                                               |
+| inventory_id | mediumint unsigned | NO   | MUL | NULL              |                                               |
+| customer_id  | smallint unsigned  | NO   | MUL | NULL              |                                               |
+| return_date  | datetime           | YES  |     | NULL              |                                               |
+| staff_id     | tinyint unsigned   | NO   | MUL | NULL              |                                               |
+| last_update  | timestamp          | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+7 rows in set (0.002 sec)
+
+mysql> SELECT DISTINCT customer_id
+    -> FROM rental
+    -> WHERE date(rental_date) = '2005-07-05';
++-------------+
+| customer_id |
++-------------+
+|           8 |
+|          37 |
+|          60 |
+|         111 |
+|         114 |
+|         138 |
+|         142 |
+|         169 |
+|         242 |
+|         295 |
+|         296 |
+|         298 |
+|         322 |
+|         348 |
+|         349 |
+|         369 |
+|         382 |
+|         397 |
+|         421 |
+|         476 |
+|         490 |
+|         520 |
+|         536 |
+|         553 |
+|         565 |
+|         586 |
+|         594 |
++-------------+
+27 rows in set (0.041 sec)
+
+mysql> SELECT c.email, r.return_date
+    -> FROM customer c
+    ->   INNER JOIN rental r
+    ->   ON c.customer_id = r.customer_id
+    -> WHERE date(rental_date) = '2005-06-14'
+    -> ORDER BY r.return_date desc;
++---------------------------------------+---------------------+
+| email                                 | return_date         |
++---------------------------------------+---------------------+
+| DANIEL.CABRAL@sakilacustomer.org      | 2005-06-23 22:00:38 |
+| TERRANCE.ROUSH@sakilacustomer.org     | 2005-06-23 21:53:46 |
+| MIRIAM.MCKINNEY@sakilacustomer.org    | 2005-06-21 17:12:08 |
+| GWENDOLYN.MAY@sakilacustomer.org      | 2005-06-20 02:40:27 |
+| JEANETTE.GREENE@sakilacustomer.org    | 2005-06-19 23:26:46 |
+| HERMAN.DEVORE@sakilacustomer.org      | 2005-06-19 03:20:09 |
+| JEFFERY.PINSON@sakilacustomer.org     | 2005-06-18 21:37:33 |
+| MATTHEW.MAHAN@sakilacustomer.org      | 2005-06-18 05:18:58 |
+| MINNIE.ROMERO@sakilacustomer.org      | 2005-06-18 01:58:34 |
+| SONIA.GREGORY@sakilacustomer.org      | 2005-06-17 21:44:11 |
+| TERRENCE.GUNDERSON@sakilacustomer.org | 2005-06-17 05:28:35 |
+| ELMER.NOE@sakilacustomer.org          | 2005-06-17 02:11:13 |
+| JOYCE.EDWARDS@sakilacustomer.org      | 2005-06-16 21:00:26 |
+| AMBER.DIXON@sakilacustomer.org        | 2005-06-16 04:02:56 |
+| CHARLES.KOWALSKI@sakilacustomer.org   | 2005-06-16 02:26:34 |
+| CATHERINE.CAMPBELL@sakilacustomer.org | 2005-06-15 20:43:03 |
++---------------------------------------+---------------------+
+16 rows in set (0.042 sec)
+
+mysql> notee;

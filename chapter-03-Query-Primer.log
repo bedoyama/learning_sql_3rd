@@ -1,0 +1,986 @@
+mysql> SELECT first_name, last_name FROM customer WHERE last_name = 'ZIEGLER';
+Empty set (0.001 sec)
+
+mysql> SELECT * FROM category;
++-------------+-------------+---------------------+
+| category_id | name        | last_update         |
++-------------+-------------+---------------------+
+|           1 | Action      | 2006-02-15 04:46:27 |
+|           2 | Animation   | 2006-02-15 04:46:27 |
+|           3 | Children    | 2006-02-15 04:46:27 |
+|           4 | Classics    | 2006-02-15 04:46:27 |
+|           5 | Comedy      | 2006-02-15 04:46:27 |
+|           6 | Documentary | 2006-02-15 04:46:27 |
+|           7 | Drama       | 2006-02-15 04:46:27 |
+|           8 | Family      | 2006-02-15 04:46:27 |
+|           9 | Foreign     | 2006-02-15 04:46:27 |
+|          10 | Games       | 2006-02-15 04:46:27 |
+|          11 | Horror      | 2006-02-15 04:46:27 |
+|          12 | Music       | 2006-02-15 04:46:27 |
+|          13 | New         | 2006-02-15 04:46:27 |
+|          14 | Sci-Fi      | 2006-02-15 04:46:27 |
+|          15 | Sports      | 2006-02-15 04:46:27 |
+|          16 | Travel      | 2006-02-15 04:46:27 |
++-------------+-------------+---------------------+
+16 rows in set (0.002 sec)
+
+mysql> select * from language;
++-------------+----------+---------------------+
+| language_id | name     | last_update         |
++-------------+----------+---------------------+
+|           1 | English  | 2006-02-15 05:02:19 |
+|           2 | Italian  | 2006-02-15 05:02:19 |
+|           3 | Japanese | 2006-02-15 05:02:19 |
+|           4 | Mandarin | 2006-02-15 05:02:19 |
+|           5 | French   | 2006-02-15 05:02:19 |
+|           6 | German   | 2006-02-15 05:02:19 |
++-------------+----------+---------------------+
+6 rows in set (0.001 sec)
+
+mysql> SELECT language_id, name, last_update
+    -> FROM language;
++-------------+----------+---------------------+
+| language_id | name     | last_update         |
++-------------+----------+---------------------+
+|           1 | English  | 2006-02-15 05:02:19 |
+|           2 | Italian  | 2006-02-15 05:02:19 |
+|           3 | Japanese | 2006-02-15 05:02:19 |
+|           4 | Mandarin | 2006-02-15 05:02:19 |
+|           5 | French   | 2006-02-15 05:02:19 |
+|           6 | German   | 2006-02-15 05:02:19 |
++-------------+----------+---------------------+
+6 rows in set (0.002 sec)
+
+mysql> SELECT name
+    -> FROM language
+    -> ;
++----------+
+| name     |
++----------+
+| English  |
+| Italian  |
+| Japanese |
+| Mandarin |
+| French   |
+| German   |
++----------+
+6 rows in set (0.001 sec)
+
+mysql> select language_id,   'COMMON' language_usage,   language_id * 3.1415927 lang_pi_value,   upper(name) language_name FROM language;
++-------------+----------------+---------------+---------------+
+| language_id | language_usage | lang_pi_value | language_name |
++-------------+----------------+---------------+---------------+
+|           1 | COMMON         |     3.1415927 | ENGLISH       |
+|           2 | COMMON         |     6.2831854 | ITALIAN       |
+|           3 | COMMON         |     9.4247781 | JAPANESE      |
+|           4 | COMMON         |    12.5663708 | MANDARIN      |
+|           5 | COMMON         |    15.7079635 | FRENCH        |
+|           6 | COMMON         |    18.8495562 | GERMAN        |
++-------------+----------------+---------------+---------------+
+6 rows in set (0.004 sec)
+
+mysql> SELECT version(), user(), database();
++-----------+----------------+------------+
+| version() | user()         | database() |
++-----------+----------------+------------+
+| 9.6.0     | root@localhost | sakila     |
++-----------+----------------+------------+
+1 row in set (0.001 sec)
+
+mysql> SELECT DISTINCT actor_id FROM film_actor ORDER BY actor_id;
++----------+
+| actor_id |
++----------+
+|        1 |
+|        2 |
+|        3 |
+|        4 |
+|        5 |
+|        6 |
+|        7 |
+|        8 |
+|        9 |
+|       10 |
+|       11 |
+|       12 |
+|       13 |
+|       14 |
+|       15 |
+|       16 |
+|       17 |
+|       18 |
+|       19 |
+|       20 |
+|       21 |
+|       22 |
+|       23 |
+|       24 |
+|       25 |
+|       26 |
+|       27 |
+|       28 |
+|       29 |
+|       30 |
+|       31 |
+|       32 |
+|       33 |
+|       34 |
+|       35 |
+|       36 |
+|       37 |
+|       38 |
+|       39 |
+|       40 |
+|       41 |
+|       42 |
+|       43 |
+|       44 |
+|       45 |
+|       46 |
+|       47 |
+|       48 |
+|       49 |
+|       50 |
+|       51 |
+|       52 |
+|       53 |
+|       54 |
+|       55 |
+|       56 |
+|       57 |
+|       58 |
+|       59 |
+|       60 |
+|       61 |
+|       62 |
+|       63 |
+|       64 |
+|       65 |
+|       66 |
+|       67 |
+|       68 |
+|       69 |
+|       70 |
+|       71 |
+|       72 |
+|       73 |
+|       74 |
+|       75 |
+|       76 |
+|       77 |
+|       78 |
+|       79 |
+|       80 |
+|       81 |
+|       82 |
+|       83 |
+|       84 |
+|       85 |
+|       86 |
+|       87 |
+|       88 |
+|       89 |
+|       90 |
+|       91 |
+|       92 |
+|       93 |
+|       94 |
+|       95 |
+|       96 |
+|       97 |
+|       98 |
+|       99 |
+|      100 |
+|      101 |
+|      102 |
+|      103 |
+|      104 |
+|      105 |
+|      106 |
+|      107 |
+|      108 |
+|      109 |
+|      110 |
+|      111 |
+|      112 |
+|      113 |
+|      114 |
+|      115 |
+|      116 |
+|      117 |
+|      118 |
+|      119 |
+|      120 |
+|      121 |
+|      122 |
+|      123 |
+|      124 |
+|      125 |
+|      126 |
+|      127 |
+|      128 |
+|      129 |
+|      130 |
+|      131 |
+|      132 |
+|      133 |
+|      134 |
+|      135 |
+|      136 |
+|      137 |
+|      138 |
+|      139 |
+|      140 |
+|      141 |
+|      142 |
+|      143 |
+|      144 |
+|      145 |
+|      146 |
+|      147 |
+|      148 |
+|      149 |
+|      150 |
+|      151 |
+|      152 |
+|      153 |
+|      154 |
+|      155 |
+|      156 |
+|      157 |
+|      158 |
+|      159 |
+|      160 |
+|      161 |
+|      162 |
+|      163 |
+|      164 |
+|      165 |
+|      166 |
+|      167 |
+|      168 |
+|      169 |
+|      170 |
+|      171 |
+|      172 |
+|      173 |
+|      174 |
+|      175 |
+|      176 |
+|      177 |
+|      178 |
+|      179 |
+|      180 |
+|      181 |
+|      182 |
+|      183 |
+|      184 |
+|      185 |
+|      186 |
+|      187 |
+|      188 |
+|      189 |
+|      190 |
+|      191 |
+|      192 |
+|      193 |
+|      194 |
+|      195 |
+|      196 |
+|      197 |
+|      198 |
+|      199 |
+|      200 |
++----------+
+200 rows in set (0.002 sec)
+
+mysql> select concat(cust.first_name, ', ', cust.last_name) from (SELECT first_name, last_name, email  FROM customer  WHERE first_name = 'JESSIE' ) cust;
++-----------------------------------------------+
+| concat(cust.first_name, ', ', cust.last_name) |
++-----------------------------------------------+
+| JESSIE, BANKS                                 |
+| JESSIE, MILAM                                 |
++-----------------------------------------------+
+2 rows in set (0.003 sec)
+
+mysql> CREATE TEMPORARY TABLE actors_jey
+    ->  (actor_id smallint(5),
+    ->   first_name varchar(45),
+    ->   last_name varchar(45)
+    ->  );
+Query OK, 0 rows affected, 1 warning (0.011 sec)
+
+mysql> INSERT INTO actors_jey SELECT actor_id, first_name, last_name FROM actor WHERE last_name LIKE 'J%';
+Query OK, 7 rows affected (0.001 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM actors_jey
+    -> ;
++----------+------------+-----------+
+| actor_id | first_name | last_name |
++----------+------------+-----------+
+|      119 | WARREN     | JACKMAN   |
+|      131 | JANE       | JACKMAN   |
+|        8 | MATTHEW    | JOHANSSON |
+|       64 | RAY        | JOHANSSON |
+|      146 | ALBERT     | JOHANSSON |
+|       82 | WOODY      | JOLIE     |
+|       43 | KIRK       | JOVOVICH  |
++----------+------------+-----------+
+7 rows in set (0.001 sec)
+
+mysql> CREATE VIEW cust_vwx AS
+    -> SELECT customer_id, first_name, last_name, active
+    -> FROM customer;
+Query OK, 0 rows affected (0.006 sec)
+
+mysql> SELECT first_name, last_name
+    -> FROM cust_vwx
+    -> WHERE active = 0;
++------------+-----------+
+| first_name | last_name |
++------------+-----------+
+| SANDRA     | MARTIN    |
+| JUDITH     | COX       |
+| SHEILA     | WELLS     |
+| ERICA      | MATTHEWS  |
+| HEIDI      | LARSON    |
+| PENNY      | NEAL      |
+| KENNETH    | GOODEN    |
+| HARRY      | ARCE      |
+| NATHAN     | RUNYON    |
+| THEODORE   | CULP      |
+| MAURICE    | CRAWLEY   |
+| BEN        | EASTER    |
+| CHRISTIAN  | JUNG      |
+| JIMMIE     | EGGLESTON |
+| TERRANCE   | ROUSH     |
++------------+-----------+
+15 rows in set (0.007 sec)
+
+mysql> SELECT customer.first_name, customer.last_name,    time(rental.rental_date) rental_time FROM customer   INNER JOIN rental   ON customer.customer_id = rental.customer_id WHERE date(rental.rental_date) = '2005-06-14';
++------------+-----------+-------------+
+| first_name | last_name | rental_time |
++------------+-----------+-------------+
+| CATHERINE  | CAMPBELL  | 23:17:03    |
+| JOYCE      | EDWARDS   | 23:16:26    |
+| AMBER      | DIXON     | 23:42:56    |
+| JEANETTE   | GREENE    | 23:54:46    |
+| MINNIE     | ROMERO    | 23:00:34    |
+| GWENDOLYN  | MAY       | 23:16:27    |
+| SONIA      | GREGORY   | 23:50:11    |
+| MIRIAM     | MCKINNEY  | 23:07:08    |
+| CHARLES    | KOWALSKI  | 23:54:34    |
+| DANIEL     | CABRAL    | 23:09:38    |
+| MATTHEW    | MAHAN     | 23:25:58    |
+| JEFFERY    | PINSON    | 22:53:33    |
+| HERMAN     | DEVORE    | 23:35:09    |
+| ELMER      | NOE       | 22:55:13    |
+| TERRANCE   | ROUSH     | 23:12:46    |
+| TERRENCE   | GUNDERSON | 23:47:35    |
++------------+-----------+-------------+
+16 rows in set (0.032 sec)
+
+mysql> SELECT c.first_name, c.last_name,
+    ->   time(r.rental_date) rental_time
+    -> FROM customer c
+    ->   INNER JOIN rental r
+    ->   ON c.customer_id = r.customer_id
+    -> WHERE date(r.rental_date) = '2005-06-14';
++------------+-----------+-------------+
+| first_name | last_name | rental_time |
++------------+-----------+-------------+
+| CATHERINE  | CAMPBELL  | 23:17:03    |
+| JOYCE      | EDWARDS   | 23:16:26    |
+| AMBER      | DIXON     | 23:42:56    |
+| JEANETTE   | GREENE    | 23:54:46    |
+| MINNIE     | ROMERO    | 23:00:34    |
+| GWENDOLYN  | MAY       | 23:16:27    |
+| SONIA      | GREGORY   | 23:50:11    |
+| MIRIAM     | MCKINNEY  | 23:07:08    |
+| CHARLES    | KOWALSKI  | 23:54:34    |
+| DANIEL     | CABRAL    | 23:09:38    |
+| MATTHEW    | MAHAN     | 23:25:58    |
+| JEFFERY    | PINSON    | 22:53:33    |
+| HERMAN     | DEVORE    | 23:35:09    |
+| ELMER      | NOE       | 22:55:13    |
+| TERRANCE   | ROUSH     | 23:12:46    |
+| TERRENCE   | GUNDERSON | 23:47:35    |
++------------+-----------+-------------+
+16 rows in set (0.039 sec)
+
+mysql> SELECT title
+    -> FROM film
+    -> WHERE rating = 'G' AND rental_duration >= 7;
++-------------------------+
+| title                   |
++-------------------------+
+| BLANKET BEVERLY         |
+| BORROWERS BEDAZZLED     |
+| BRIDE INTRIGUE          |
+| CATCH AMISTAD           |
+| CITIZEN SHREK           |
+| COLDBLOODED DARLING     |
+| CONTROL ANTHEM          |
+| CRUELTY UNFORGIVEN      |
+| DARN FORRESTER          |
+| DESPERATE TRAINSPOTTING |
+| DIARY PANIC             |
+| DRACULA CRYSTAL         |
+| EMPIRE MALKOVICH        |
+| FIREHOUSE VIETNAM       |
+| GILBERT PELICAN         |
+| GRADUATE LORD           |
+| GREASE YOUTH            |
+| GUN BONNIE              |
+| HOOK CHARIOTS           |
+| MARRIED GO              |
+| MENAGERIE RUSHMORE      |
+| MUSCLE BRIGHT           |
+| OPERATION OPERATION     |
+| PRIMARY GLASS           |
+| REBEL AIRPORT           |
+| SPIKING ELEMENT         |
+| TRUMAN CRAZY            |
+| WAKE JAWS               |
+| WAR NOTTING             |
++-------------------------+
+29 rows in set (0.002 sec)
+
+mysql> SELECT title FROM film WHERE rating = 'G' OR rental_duration >= 7;
++---------------------------+
+| title                     |
++---------------------------+
+| ACE GOLDFINGER            |
+| ADAPTATION HOLES          |
+| AFFAIR PREJUDICE          |
+| AFRICAN EGG               |
+| ALAMO VIDEOTAPE           |
+| AMISTAD MIDSUMMER         |
+| ANGELS LIFE               |
+| ANNIE IDENTITY            |
+| ANONYMOUS HUMAN           |
+| ARGONAUTS TOWN            |
+| ARMAGEDDON LOST           |
+| ATLANTIS CAUSE            |
+| AUTUMN CROW               |
+| BAKED CLEOPATRA           |
+| BALLROOM MOCKINGBIRD      |
+| BARBARELLA STREETCAR      |
+| BAREFOOT MANCHURIAN       |
+| BEACH HEARTBREAKERS       |
+| BEAUTY GREASE             |
+| BIKINI BORROWERS          |
+| BIRD INDEPENDENCE         |
+| BIRDS PERDITION           |
+| BLACKOUT PRIVATE          |
+| BLANKET BEVERLY           |
+| BLOOD ARGONAUTS           |
+| BLUES INSTINCT            |
+| BOILED DARES              |
+| BONNIE HOLOCAUST          |
+| BOONDOCK BALLROOM         |
+| BORN SPINAL               |
+| BORROWERS BEDAZZLED       |
+| BOWFINGER GABLES          |
+| BRAVEHEART HUMAN          |
+| BREAKFAST GOLDFINGER      |
+| BRIDE INTRIGUE            |
+| BRINGING HYSTERICAL       |
+| BROOKLYN DESERT           |
+| BUCKET BROTHERHOOD        |
+| BUGSY SONG                |
+| BULWORTH COMMANDMENTS     |
+| BUNCH MINDS               |
+| BUTTERFLY CHOCOLAT        |
+| CANYON STOCK              |
+| CAPER MOTIONS             |
+| CARRIE BUNCH              |
+| CASABLANCA SUPER          |
+| CASUALTIES ENCINO         |
+| CAT CONEHEADS             |
+| CATCH AMISTAD             |
+| CELEBRITY HORN            |
+| CHAMBER ITALIAN           |
+| CHAPLIN LICENSE           |
+| CHASING FIGHT             |
+| CHEAPER CLYDE             |
+| CHINATOWN GLADIATOR       |
+| CHISUM BEHAVIOR           |
+| CHITTY LOCK               |
+| CHRISTMAS MOONSHINE       |
+| CIDER DESIRE              |
+| CITIZEN SHREK             |
+| CLASH FREDDY              |
+| CLERKS ANGELS             |
+| CLOCKWORK PARADISE        |
+| COLDBLOODED DARLING       |
+| COLOR PHILADELPHIA        |
+| CONEHEADS SMOOCHY         |
+| CONFESSIONS MAGUIRE       |
+| CONNECTION MICROCOSMOS    |
+| CONQUERER NUTS            |
+| CONTACT ANONYMOUS         |
+| CONTROL ANTHEM            |
+| CRAZY HOME                |
+| CROSSROADS CASUALTIES     |
+| CRUELTY UNFORGIVEN        |
+| CURTAIN VIDEOTAPE         |
+| CYCLONE FAMILY            |
+| DADDY PITTSBURGH          |
+| DAISY MENAGERIE           |
+| DANCING FEVER             |
+| DANGEROUS UPTOWN          |
+| DARES PLUTO               |
+| DARLING BREAKING          |
+| DARN FORRESTER            |
+| DAY UNFAITHFUL            |
+| DAZED PUNK                |
+| DECEIVER BETRAYED         |
+| DEER VIRGINIAN            |
+| DESIRE ALIEN              |
+| DESPERATE TRAINSPOTTING   |
+| DESTINY SATURDAY          |
+| DIARY PANIC               |
+| DINOSAUR SECRETARY        |
+| DIRTY ACE                 |
+| DIVORCE SHINING           |
+| DOCTOR GRAIL              |
+| DOGMA FAMILY              |
+| DOLLS RAGE                |
+| DOWNHILL ENOUGH           |
+| DRACULA CRYSTAL           |
+| DRUMLINE CYCLONE          |
+| DUDE BLINDNESS            |
+| DUFFEL APOCALYPSE         |
+| DWARFS ALTER              |
+| EARTH VISION              |
+| EASY GLADIATOR            |
+| ELIZABETH SHANE           |
+| EMPIRE MALKOVICH          |
+| ENCINO ELF                |
+| ENOUGH RAGING             |
+| ESCAPE METROPOLIS         |
+| EVE RESURRECTION          |
+| EXCITEMENT EVE            |
+| EXORCIST STING            |
+| EXTRAORDINARY CONQUERER   |
+| FANTASIA PARK             |
+| FARGO GANDHI              |
+| FIDELITY DEVIL            |
+| FIREHOUSE VIETNAM         |
+| FLATLINERS KILLER         |
+| FLIGHT LIES               |
+| FOREVER CANDIDATE         |
+| FORRESTER COMANCHEROS     |
+| FRANKENSTEIN STRANGER     |
+| FREAKY POCUS              |
+| FUGITIVE MAGUIRE          |
+| GAMES BOWFINGER           |
+| GANDHI KWAI               |
+| GARDEN ISLAND             |
+| GHOST GROUNDHOG           |
+| GHOSTBUSTERS ELF          |
+| GILBERT PELICAN           |
+| GLASS DYING               |
+| GLORY TRACY               |
+| GOLDFINGER SENSIBILITY    |
+| GONE TROUBLE              |
+| GOSFORD DONNIE            |
+| GRADUATE LORD             |
+| GRAPES FURY               |
+| GREASE YOUTH              |
+| GREEDY ROOTS              |
+| GREEK EVERYONE            |
+| GRINCH MASSAGE            |
+| GUN BONNIE                |
+| HAMLET WISDOM             |
+| HANGING DEEP              |
+| HAPPINESS UNITED          |
+| HARDLY ROBBERS            |
+| HARPER DYING              |
+| HEARTBREAKERS BRIGHT      |
+| HEAVEN FREEDOM            |
+| HEAVYWEIGHTS BEAST        |
+| HEDWIG ALTER              |
+| HILLS NEIGHBORS           |
+| HOCUS FRIDA               |
+| HOLES BRANNIGAN           |
+| HOLIDAY GAMES             |
+| HOLLOW JEOPARDY           |
+| HOLLYWOOD ANONYMOUS       |
+| HOME PITY                 |
+| HOOK CHARIOTS             |
+| HOOSIERS BIRDCAGE         |
+| HOUSE DYNAMITE            |
+| HUNGER ROOF               |
+| HYDE DOCTOR               |
+| IGBY MAKER                |
+| IMPOSSIBLE PREJUDICE      |
+| INTRIGUE WORST            |
+| IRON MOON                 |
+| ISLAND EXORCIST           |
+| ITALIAN AFRICAN           |
+| JAPANESE RUN              |
+| JAWS HARRY                |
+| JEDI BENEATH              |
+| JET NEIGHBORS             |
+| JUMANJI BLADE             |
+| KILL BROTHERHOOD          |
+| KILLER INNOCENT           |
+| LAWLESS VISION            |
+| LAWRENCE LOVE             |
+| LEGALLY SECRETARY         |
+| LEGEND JEDI               |
+| LIBERTY MAGNIFICENT       |
+| LICENSE WEEKEND           |
+| LIES TREATMENT            |
+| LIGHTS DEER               |
+| LOCK REAR                 |
+| LONELY ELEPHANT           |
+| LOVER TRUMAN              |
+| LOVERBOY ATTACKS          |
+| LUCK OPUS                 |
+| LUCKY FLYING              |
+| LUST LOCK                 |
+| MADRE GABLES              |
+| MALKOVICH PET             |
+| MARRIED GO                |
+| MEET CHOCOLATE            |
+| MENAGERIE RUSHMORE        |
+| MIDNIGHT WESTWARD         |
+| MIDSUMMER GROUNDHOG       |
+| MIGHTY LUCK               |
+| MINORITY KISS             |
+| MOB DUFFEL                |
+| MONTEREY LABYRINTH        |
+| MOON BUNCH                |
+| MOONWALKER FOOL           |
+| MOSQUITO ARMAGEDDON       |
+| MULAN MOON                |
+| MULHOLLAND BEAST          |
+| MUSCLE BRIGHT             |
+| MUSIC BOONDOCK            |
+| MUSKETEERS WAIT           |
+| MUSSOLINI SPOILERS        |
+| NEWSIES STORY             |
+| NOON PAPI                 |
+| NOTORIOUS REUNION         |
+| NOTTING SPEAKEASY         |
+| NOVOCAINE FLIGHT          |
+| OKLAHOMA JUMANJI          |
+| OPEN AFRICAN              |
+| OPERATION OPERATION       |
+| OPPOSITE NECKLACE         |
+| ORDER BETRAYED            |
+| OSCAR GOLD                |
+| OTHERS SOUP               |
+| OUTLAW HANKY              |
+| PACIFIC AMISTAD           |
+| PANIC CLUB                |
+| PANKY SUBMARINE           |
+| PARIS WEEKEND             |
+| PARTY KNOCK               |
+| PATIENT SISTER            |
+| PEAK FOREVER              |
+| PERDITION FARGO           |
+| PERFECT GROOVE            |
+| PHILADELPHIA WIFE         |
+| PICKUP DRIVING            |
+| POND SEATTLE              |
+| POTLUCK MIXED             |
+| PRIMARY GLASS             |
+| PRIVATE DROP              |
+| PULP BEVERLY              |
+| RACER EGG                 |
+| REBEL AIRPORT             |
+| RECORDS ZORRO             |
+| REDS POCUS                |
+| RESERVOIR ADAPTATION      |
+| RIGHT CRANES              |
+| RINGS HEARTBREAKERS       |
+| ROBBERS JOON              |
+| ROCK INSTINCT             |
+| ROMAN PUNK                |
+| ROOF CHAMPION             |
+| ROOM ROMAN                |
+| SADDLE ANTITRUST          |
+| SAGEBRUSH CLUELESS        |
+| SAINTS BRIDE              |
+| SAMURAI LION              |
+| SANTA PARIS               |
+| SASSY PACKER              |
+| SATISFACTION CONFIDENTIAL |
+| SATURDAY LAMBS            |
+| SATURN NAME               |
+| SCISSORHANDS SLUMS        |
+| SECRETS PARADISE          |
+| SENSIBILITY REAR          |
+| SHANGHAI TYCOON           |
+| SHEPHERD MIDSUMMER        |
+| SHINING ROSES             |
+| SHOCK CABIN               |
+| SHREK LICENSE             |
+| SIDE ARK                  |
+| SIEGE MADRE               |
+| SILENCE KANE              |
+| SINNERS ATLANTIS          |
+| SKY MIRACLE               |
+| SLACKER LIAISONS          |
+| SLEEPING SUSPECTS         |
+| SLEEPLESS MONSOON         |
+| SMILE EARRING             |
+| SMOKING BARBARELLA        |
+| SMOOCHY CONTROL           |
+| SNOWMAN ROLLERCOASTER     |
+| SOLDIERS EVOLUTION        |
+| SPEED SUIT                |
+| SPIKING ELEMENT           |
+| SPINAL ROCKY              |
+| SPIRIT FLINTSTONES        |
+| SPOILERS HELLFIGHTERS     |
+| STEPMOM DREAM             |
+| STOCK GLASS               |
+| STONE FIRE                |
+| STORY SIDE                |
+| STRANGER STRANGERS        |
+| STREAK RIDGEMONT          |
+| SUICIDES SILENCE          |
+| SUMMER SCARFACE           |
+| SWEETHEARTS SUSPECTS      |
+| TEEN APOLLO               |
+| TEXAS WATCH               |
+| TIMBERLAND SKY            |
+| TORQUE BOUND              |
+| TOWERS HURRICANE          |
+| TRACY CIDER               |
+| TRAFFIC HOBBIT            |
+| TRAINSPOTTING STRANGERS   |
+| TRAP GUYS                 |
+| TRIP NEWTON               |
+| TRUMAN CRAZY              |
+| TURN STAR                 |
+| TYCOON GATHERING          |
+| UNBREAKABLE KARATE        |
+| UNCUT SUICIDES            |
+| UNDEFEATED DALMATIONS     |
+| UNFAITHFUL KILL           |
+| UNFORGIVEN ZOOLANDER      |
+| VALENTINE VANISHING       |
+| VALLEY PACKER             |
+| VANILLA DAY               |
+| VARSITY TRIP              |
+| VIETNAM SMOOCHY           |
+| VOLUME HOUSE              |
+| WAGON JAWS                |
+| WAKE JAWS                 |
+| WALLS ARTIST              |
+| WANDA CHAMBER             |
+| WAR NOTTING               |
+| WARDROBE PHANTOM          |
+| WARLOCK WEREWOLF          |
+| WARS PLUTO                |
+| WASH HEAVENLY             |
+| WASTELAND DIVINE          |
+| WATERFRONT DELIVERANCE    |
+| WATERSHIP FRONTIER        |
+| WEREWOLF LOLA             |
+| WEST LION                 |
+| WESTWARD SEABISCUIT       |
+| WOLVES DESIRE             |
+| WON DARES                 |
+| WORKER TARZAN             |
+| YOUNG LANGUAGE            |
++---------------------------+
+340 rows in set (0.002 sec)
+
+mysql> SELECT title, rating, rental_duration
+    -> FROM film
+    -> WHERE (rating = 'G' AND rental_duration >= 7)
+    ->   OR (rating = 'PG-13' AND rental_duration < 4);
++-------------------------+--------+-----------------+
+| title                   | rating | rental_duration |
++-------------------------+--------+-----------------+
+| ALABAMA DEVIL           | PG-13  |               3 |
+| BACKLASH UNDEFEATED     | PG-13  |               3 |
+| BILKO ANONYMOUS         | PG-13  |               3 |
+| BLANKET BEVERLY         | G      |               7 |
+| BORROWERS BEDAZZLED     | G      |               7 |
+| BRIDE INTRIGUE          | G      |               7 |
+| CASPER DRAGONFLY        | PG-13  |               3 |
+| CATCH AMISTAD           | G      |               7 |
+| CITIZEN SHREK           | G      |               7 |
+| COLDBLOODED DARLING     | G      |               7 |
+| CONFUSED CANDLES        | PG-13  |               3 |
+| CONTROL ANTHEM          | G      |               7 |
+| CORE SUIT               | PG-13  |               3 |
+| CRUELTY UNFORGIVEN      | G      |               7 |
+| DARN FORRESTER          | G      |               7 |
+| DAUGHTER MADIGAN        | PG-13  |               3 |
+| DESPERATE TRAINSPOTTING | G      |               7 |
+| DESTINATION JERK        | PG-13  |               3 |
+| DIARY PANIC             | G      |               7 |
+| DRACULA CRYSTAL         | G      |               7 |
+| EMPIRE MALKOVICH        | G      |               7 |
+| ENGLISH BULWORTH        | PG-13  |               3 |
+| FEATHERS METAL          | PG-13  |               3 |
+| FIREHOUSE VIETNAM       | G      |               7 |
+| FLINTSTONES HAPPINESS   | PG-13  |               3 |
+| FURY MURDER             | PG-13  |               3 |
+| GILBERT PELICAN         | G      |               7 |
+| GRADUATE LORD           | G      |               7 |
+| GREASE YOUTH            | G      |               7 |
+| GUN BONNIE              | G      |               7 |
+| GUNFIGHTER MUSSOLINI    | PG-13  |               3 |
+| HOOK CHARIOTS           | G      |               7 |
+| IDAHO LOVE              | PG-13  |               3 |
+| IMAGE PRINCESS          | PG-13  |               3 |
+| INNOCENT USUAL          | PG-13  |               3 |
+| INTENTIONS EMPIRE       | PG-13  |               3 |
+| KICK SAVANNAH           | PG-13  |               3 |
+| MANNEQUIN WORST         | PG-13  |               3 |
+| MARRIED GO              | G      |               7 |
+| MENAGERIE RUSHMORE      | G      |               7 |
+| MINDS TRUMAN            | PG-13  |               3 |
+| MINE TITANS             | PG-13  |               3 |
+| MIRACLE VIRTUAL         | PG-13  |               3 |
+| MISSION ZOOLANDER       | PG-13  |               3 |
+| MUSCLE BRIGHT           | G      |               7 |
+| OPERATION OPERATION     | G      |               7 |
+| PACKER MADIGAN          | PG-13  |               3 |
+| PARK CITIZEN            | PG-13  |               3 |
+| PEACH INNOCENT          | PG-13  |               3 |
+| PERSONAL LADYBUGS       | PG-13  |               3 |
+| PRIMARY GLASS           | G      |               7 |
+| REBEL AIRPORT           | G      |               7 |
+| REIGN GENTLEMEN         | PG-13  |               3 |
+| RIDGEMONT SUBMARINE     | PG-13  |               3 |
+| ROCKETEER MOTHER        | PG-13  |               3 |
+| SCARFACE BANG           | PG-13  |               3 |
+| SHOW LORD               | PG-13  |               3 |
+| SONG HEDWIG             | PG-13  |               3 |
+| SPIKING ELEMENT         | G      |               7 |
+| STRICTLY SCARFACE       | PG-13  |               3 |
+| SUNRISE LEAGUE          | PG-13  |               3 |
+| TARZAN VIDEOTAPE        | PG-13  |               3 |
+| TREASURE COMMAND        | PG-13  |               3 |
+| TRUMAN CRAZY            | G      |               7 |
+| WAIT CIDER              | PG-13  |               3 |
+| WAKE JAWS               | G      |               7 |
+| WAR NOTTING             | G      |               7 |
+| WORLD LEATHERNECKS      | PG-13  |               3 |
++-------------------------+--------+-----------------+
+68 rows in set (0.003 sec)
+
+mysql> SELECT c.first_name, c.last_name, count(*)
+    -> FROM customer c
+    ->   INNER JOIN rental r
+    ->   ON c.customer_id = r.customer_id
+    -> GROUP BY c.first_name, c.last_name
+    -> HAVING count(*) >= 40;
++------------+-----------+----------+
+| first_name | last_name | count(*) |
++------------+-----------+----------+
+| TAMMY      | SANDERS   |       41 |
+| CLARA      | SHAW      |       42 |
+| ELEANOR    | HUNT      |       46 |
+| SUE        | PETERS    |       40 |
+| MARCIA     | DEAN      |       42 |
+| WESLEY     | BULL      |       40 |
+| KARL       | SEAL      |       45 |
++------------+-----------+----------+
+7 rows in set (0.028 sec)
+
+mysql> SELECT c.first_name, c.last_name,   time(r.rental_date) rental_time FROM customer c   INNER JOIN rental r   ON c.customer_id = r.customer_id WHERE date(r.rental_date) = '2005-06-14' ORDER BY c.last_name;
++------------+-----------+-------------+
+| first_name | last_name | rental_time |
++------------+-----------+-------------+
+| DANIEL     | CABRAL    | 23:09:38    |
+| CATHERINE  | CAMPBELL  | 23:17:03    |
+| HERMAN     | DEVORE    | 23:35:09    |
+| AMBER      | DIXON     | 23:42:56    |
+| JOYCE      | EDWARDS   | 23:16:26    |
+| JEANETTE   | GREENE    | 23:54:46    |
+| SONIA      | GREGORY   | 23:50:11    |
+| TERRENCE   | GUNDERSON | 23:47:35    |
+| CHARLES    | KOWALSKI  | 23:54:34    |
+| MATTHEW    | MAHAN     | 23:25:58    |
+| GWENDOLYN  | MAY       | 23:16:27    |
+| MIRIAM     | MCKINNEY  | 23:07:08    |
+| ELMER      | NOE       | 22:55:13    |
+| JEFFERY    | PINSON    | 22:53:33    |
+| MINNIE     | ROMERO    | 23:00:34    |
+| TERRANCE   | ROUSH     | 23:12:46    |
++------------+-----------+-------------+
+16 rows in set (0.045 sec)
+
+mysql> SELECT c.first_name, c.last_name,   time(r.rental_date) rental_time FROM customer c   INNER JOIN rental r   ON c.customer_id = r.customer_id WHERE date(r.rental_date) = '2005-06-14' ORDER BY c.last_name, c.first_name;
++------------+-----------+-------------+
+| first_name | last_name | rental_time |
++------------+-----------+-------------+
+| DANIEL     | CABRAL    | 23:09:38    |
+| CATHERINE  | CAMPBELL  | 23:17:03    |
+| HERMAN     | DEVORE    | 23:35:09    |
+| AMBER      | DIXON     | 23:42:56    |
+| JOYCE      | EDWARDS   | 23:16:26    |
+| JEANETTE   | GREENE    | 23:54:46    |
+| SONIA      | GREGORY   | 23:50:11    |
+| TERRENCE   | GUNDERSON | 23:47:35    |
+| CHARLES    | KOWALSKI  | 23:54:34    |
+| MATTHEW    | MAHAN     | 23:25:58    |
+| GWENDOLYN  | MAY       | 23:16:27    |
+| MIRIAM     | MCKINNEY  | 23:07:08    |
+| ELMER      | NOE       | 22:55:13    |
+| JEFFERY    | PINSON    | 22:53:33    |
+| MINNIE     | ROMERO    | 23:00:34    |
+| TERRANCE   | ROUSH     | 23:12:46    |
++------------+-----------+-------------+
+16 rows in set (0.045 sec)
+
+mysql> SELECT c.first_name, c.last_name,   time(r.rental_date) rental_time FROM customer c   INNER JOIN rental r   ON c.customer_id = r.customer_id WHERE date(r.rental_date) = '2005-06-14' ORDER BY time(r.rental_date) desc;
++------------+-----------+-------------+
+| first_name | last_name | rental_time |
++------------+-----------+-------------+
+| JEANETTE   | GREENE    | 23:54:46    |
+| CHARLES    | KOWALSKI  | 23:54:34    |
+| SONIA      | GREGORY   | 23:50:11    |
+| TERRENCE   | GUNDERSON | 23:47:35    |
+| AMBER      | DIXON     | 23:42:56    |
+| HERMAN     | DEVORE    | 23:35:09    |
+| MATTHEW    | MAHAN     | 23:25:58    |
+| CATHERINE  | CAMPBELL  | 23:17:03    |
+| GWENDOLYN  | MAY       | 23:16:27    |
+| JOYCE      | EDWARDS   | 23:16:26    |
+| TERRANCE   | ROUSH     | 23:12:46    |
+| DANIEL     | CABRAL    | 23:09:38    |
+| MIRIAM     | MCKINNEY  | 23:07:08    |
+| MINNIE     | ROMERO    | 23:00:34    |
+| ELMER      | NOE       | 22:55:13    |
+| JEFFERY    | PINSON    | 22:53:33    |
++------------+-----------+-------------+
+16 rows in set (0.043 sec)
+
+mysql> SELECT c.first_name, c.last_name,   time(r.rental_date) rental_time FROM customer c   INNER JOIN rental r   ON c.customer_id = r.customer_id WHERE date(r.rental_date) = '2005-06-14' ORDER BY 3 desc;
++------------+-----------+-------------+
+| first_name | last_name | rental_time |
++------------+-----------+-------------+
+| JEANETTE   | GREENE    | 23:54:46    |
+| CHARLES    | KOWALSKI  | 23:54:34    |
+| SONIA      | GREGORY   | 23:50:11    |
+| TERRENCE   | GUNDERSON | 23:47:35    |
+| AMBER      | DIXON     | 23:42:56    |
+| HERMAN     | DEVORE    | 23:35:09    |
+| MATTHEW    | MAHAN     | 23:25:58    |
+| CATHERINE  | CAMPBELL  | 23:17:03    |
+| GWENDOLYN  | MAY       | 23:16:27    |
+| JOYCE      | EDWARDS   | 23:16:26    |
+| TERRANCE   | ROUSH     | 23:12:46    |
+| DANIEL     | CABRAL    | 23:09:38    |
+| MIRIAM     | MCKINNEY  | 23:07:08    |
+| MINNIE     | ROMERO    | 23:00:34    |
+| ELMER      | NOE       | 22:55:13    |
+| JEFFERY    | PINSON    | 22:53:33    |
++------------+-----------+-------------+
+16 rows in set (0.030 sec)
+
+mysql> notee;
